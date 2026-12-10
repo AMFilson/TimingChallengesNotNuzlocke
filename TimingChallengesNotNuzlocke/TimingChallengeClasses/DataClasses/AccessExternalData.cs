@@ -1,4 +1,4 @@
-﻿// Filename: ChallengeDataAccess.cs
+﻿// Filename: AccessExternalData.cs
 // Author: Andrew Filson Jr
 // Date: 2026-12-10
 // DESC: Used to access external data files for read and writes of json files.
@@ -11,6 +11,6 @@ namespace TimingChallengesNotNuzlocke.TimingChallengeClasses.DataClasses
 {
     internal class AccessExternalData
     {
-        // TODO: Implement the logic for accessing external data files.
+        // 
     }
 }
