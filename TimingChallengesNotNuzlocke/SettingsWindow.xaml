@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TimingChallengesNotNuzlocke"
         mc:Ignorable="d"
-        Title="Timing Challenges Settings Window" Height="450" Width="800">
+        Title="Timing Challenges Settings Window" Height="450" Width="500">
     
     <Grid Margin="15">
         <Grid.RowDefinitions>
@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Row1: Overall Challenge Goal for the challenge -->
+        <!-- Row0: Overall Challenge Goal for the challenge -->
             <Grid Grid.Row="0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -26,5 +26,75 @@
                 <TextBox x:Name="goalTextBox" Grid.Column="1" VerticalAlignment="Center" Padding="4" TabIndex="0" ToolTip="Enter the main goal you want to achieve during this challenge."/>
             </Grid>
         
-    </Grid>
+        <!-- Row1: Stats and metrics for the challenge, saved and loaded from file -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="180"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Content="Statistics" Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,4" HorizontalAlignment="Center"/>
+
+            <Label Content="Overall _Elapsed Time:" Target="{Binding ElementName=txtElapsedTime}" Grid.Row="1" Grid.Column="0"/>
+            <TextBox x:Name="txtElapsedTime" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="0,2" Padding="4" IsReadOnly="True" IsTabStop="False" Text="00:00:00" ToolTip="Displays the total elapsed time for the current challenge."/>
+
+            <Label Content="_Total Completed Rules:" Target="{Binding ElementName=txtCompletedRules}" Grid.Row="2" Grid.Column="0"/>
+            <TextBox x:Name="txtCompletedRules" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Margin="0,2" Padding="4" IsReadOnly="True" IsTabStop="False" Text="0" ToolTip="Displays the total number of rules completed so far."/>
+
+            <Label Content="Cu_rrently Active Rules:" Target="{Binding ElementName=txtActiveRulesCount}" Grid.Row="3" Grid.Column="0"/>
+            <TextBox x:Name="txtActiveRulesCount" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Margin="0,2" Padding="4" IsReadOnly="True" IsTabStop="False" Text="0" ToolTip="Displays how many rules are currently active."/>
+        </Grid>
+
+        <!-- Row 2: Rule Time Limit Settings -->
+        <Grid Grid.Row="2" Margin="0,0,0,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="180"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Content="Rule Time Limits" Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,4" HorizontalAlignment="Center"/>
+
+            <Label Content="Rule _1 Time Limit (sec):" Target="{Binding ElementName=rule1TimeTextBox}" Grid.Row="1" Grid.Column="0"/>
+            <TextBox x:Name="textBoxRule1Time" Grid.Row="1" Grid.Column="1" Margin="0,2" Padding="4" TabIndex="1" ToolTip="Set the default countdown duration in seconds for the first rule."/>
+
+            <Label Content="Rule _2 Time Limit (sec):" Target="{Binding ElementName=rule2TimeTextBox}" Grid.Row="2" Grid.Column="0"/>
+            <TextBox x:Name="txtBoxRule2Time" Grid.Row="2" Grid.Column="1" Margin="0,2" Padding="4" TabIndex="2" ToolTip="Set the default countdown duration in seconds for the second rule."/>
+
+            <Label Content="Rule _3 Time Limit (sec):" Target="{Binding ElementName=rule3TimeTextBox}" Grid.Row="3" Grid.Column="0"/>
+            <TextBox x:Name="txtBoxRule3Time" Grid.Row="3" Grid.Column="1" Margin="0,2" Padding="4" TabIndex="3" ToolTip="Set the default countdown duration in seconds for the third rule."/>
+        </Grid>
+        
+        <!-- Row 3: all buttons, organized using 2 stack panels -->
+        <Grid Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Row0: Save and load buttons -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
+                <Button x:Name="bttnSave" Content="_Save To File" Width="150" Margin="6,0" Padding="10,6" TabIndex="4" Click="ButtonSaveChallenge_Click" ToolTip="Save the current challenge rules, goal, settings, and statistics to a JSON file."/>
+                <Button x:Name="bttnLoad" Content="_Load File" Width="150" Margin="6,0" Padding="10,6" TabIndex="5" Click="ButtonLoadChallenge_Click" ToolTip="Load a previously saved challenge from a JSON file."/>
+            </StackPanel>
+            
+            <!-- StackPanel 2: Window Actions (Apply and Cancel) -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="bttnApplyChanges" Content="_Apply Changes" Width="150" Margin="6,0" Padding="10,6" TabIndex="6" IsDefault="True"  Click="ButtonApply_Click" ToolTip="Apply the updated goal and rule time limits and return to the main window."/>
+                <Button x:Name="bttnCancel" Content="_Cancel" Width="150" Margin="6,0" Padding="10,6" TabIndex="7" IsCancel="True" ToolTip="Close this window without applying changes."/>
+            </StackPanel>
+         </Grid>
+    
+        </Grid> 
 </Window>
