@@ -1,0 +1,46 @@
+﻿/*
+  // Filename: consequences.json
+// Author: Andrew Filson Jr
+// Date: 2026-12-10
+// DESC: external json file that will contain all the possible consequences and accompanying ratings
+// this file will be read in by the main program and used to determine what actions are available to the player at any given time
+*/
+
+[ // json object with two properties, Text and Rating, will replace parallel arrays in the main program
+    {
+      "Text": "discard three shields",
+      "Rating": 5
+    },
+    {
+      "Text": "fight without any armor",
+      "Rating": 8
+    },
+    {
+      "Text": "fight without any weapons",
+      "Rating": 9
+    },
+    {
+      "Text": "play using your feet",
+      "Rating": 7
+    },
+    {
+      "Text": "play blindfolded",
+      "Rating": 4
+    },
+    {
+      "Text": "discard all healing items",
+      "Rating": 6
+    },
+    {
+      "Text": "run away from all enemies",
+      "Rating": 5
+    },
+    {
+      "Text": "discard all items but one",
+      "Rating": 8
+    },
+    {
+      "Text": "restart from your last checkpoint",
+      "Rating": 9
+    }
+  ]
