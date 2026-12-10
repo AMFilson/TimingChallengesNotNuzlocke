@@ -10,6 +10,7 @@ using System.IO;
 using System.Runtime.Intrinsics.Arm;
 using System.Security.Policy;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -74,6 +75,7 @@ namespace TimingChallengesNotNuzlocke
             // Use SaveFileDialog instead of making the user type a file path manually
             SaveFileDialog saveDialog = new SaveFileDialog
             {
+                // Set the dialog properties to filter for JSON files and set a default file name
                 Title = "Save Timing Challenge Data",
                 Filter = "JSON Files (*.json)|*.json|All Files (*.*)|*.*",
                 FilterIndex = 1,
@@ -98,6 +100,59 @@ namespace TimingChallengesNotNuzlocke
                 catch (Exception ex)
                 {// catch-all for any other errors that might occur
                     MessageBox.Show($"Could not save the challenge file: {ex.Message}");
+                }
+            }
+        }
+
+        // Loads a saved JSON file and passes it back to MainWindow
+        private void ButtonLoadChallenge_Click(object sender, RoutedEventArgs e)
+
+        {   // Use OpenFileDialog to let the user pick a file instead of typing a path manually
+            OpenFileDialog openDialog = new OpenFileDialog
+            {
+                // Set the dialog properties to filter for JSON files and set a default file name
+                Title = "Load Timing Challenge Save File",
+                Filter = "JSON Files (*.json)|*.json|All Files (*.*)|*.*",
+                FilterIndex = 1,
+                DefaultExt = ".json",
+                RestoreDirectory = true
+            };
+
+            if (openDialog.ShowDialog() == true)
+            {
+                try
+                {   // Attempt to load the challenge data from the selected file
+                    ChallengeSaveData? loadedData = dataAccess.LoadChallenge(openDialog.FileName);
+                    if (loadedData == null)
+                    {
+                        MessageBox.Show("The selected file did not contain valid challenge data.", "Load Error", MessageBoxButton.OK);
+                        return;
+                    }
+
+                    // Save the loaded object into LoadedChallengeData, then close with DialogResult = true
+                    // so MainWindow knows it should swap in the loaded challenge right away
+                    LoadedChallengeData = loadedData;
+                    MessageBox.Show("File loaded successfully.", "Load Complete", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    DialogResult = true;
+                    Close();
+                }
+                // Handle specific exceptions down to generic exceptions
+                catch (FileNotFoundException ex)
+                {
+                    MessageBox.Show($"The selected file could not be found: {ex.Message}");
+                }
+                catch (JsonException ex)
+                {
+                    MessageBox.Show($"The file is not valid JSON challenge data: {ex.Message}", "Invalid File Format");
+                }
+                catch (IOException ex)
+                {
+                    MessageBox.Show($"A file access error occurred while loading: {ex.Message}", "File Error");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Could not load the challenge file: {ex.Message}");
                 }
             }
         }

@@ -86,7 +86,7 @@
             <!-- Row0: Save and load buttons -->
             <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
                 <Button x:Name="bttnSave" Content="_Save To File" Width="150" Margin="6,0" Padding="10,6" TabIndex="4" Click="ButtonSaveChallenge_Click" ToolTip="Save the current challenge rules, goal, settings, and statistics to a JSON file."/>
-                <Button x:Name="bttnLoad" Content="_Load File" Width="150" Margin="6,0" Padding="10,6" TabIndex="5" Click="ButtonLoadChallenge_Click" ToolTip="Load a previously saved challenge from a JSON file."/>
+                <Button x:Name="bttnLoad" Content="_Load File" Width="150" Padding="10,6" TabIndex="5" Click="ButtonLoadChallenge_Click" ToolTip="Load a previously saved challenge from a JSON file."/>
             </StackPanel>
             
             <!-- StackPanel 2: Window Actions (Apply and Cancel) -->
