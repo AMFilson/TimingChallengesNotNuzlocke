@@ -23,9 +23,7 @@ namespace TimingChallengesNotNuzlocke.TimingChallengeClasses.DataClasses
         private readonly JsonSerializerOptions jsonSerializerOptions = new JsonSerializerOptions
         {
             // Makes the JSON output more readable for ppl
-            WriteIndented = true,
-            // Ensures property names are in camelCase
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+            WriteIndented = true
         };
 
         // Method to load the ActionOptions.json file at boot

@@ -66,13 +66,13 @@
 
             <Label Content="Rule Time Limits" Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,4" HorizontalAlignment="Center"/>
 
-            <Label Content="Rule _1 Time Limit (sec):" Target="{Binding ElementName=rule1TimeTextBox}" Grid.Row="1" Grid.Column="0"/>
+            <Label Content="Rule _1 Time Limit (sec):" Target="{Binding ElementName=textBoxRule1Time}" Grid.Row="1" Grid.Column="0"/>
             <TextBox x:Name="textBoxRule1Time" Grid.Row="1" Grid.Column="1" Margin="0,2" Padding="4" TabIndex="1" ToolTip="Set the default countdown duration in seconds for the first rule."/>
 
-            <Label Content="Rule _2 Time Limit (sec):" Target="{Binding ElementName=rule2TimeTextBox}" Grid.Row="2" Grid.Column="0"/>
+            <Label Content="Rule _2 Time Limit (sec):" Target="{Binding ElementName=txtBoxRule2Time}" Grid.Row="2" Grid.Column="0"/>
             <TextBox x:Name="txtBoxRule2Time" Grid.Row="2" Grid.Column="1" Margin="0,2" Padding="4" TabIndex="2" ToolTip="Set the default countdown duration in seconds for the second rule."/>
 
-            <Label Content="Rule _3 Time Limit (sec):" Target="{Binding ElementName=rule3TimeTextBox}" Grid.Row="3" Grid.Column="0"/>
+            <Label Content="Rule _3 Time Limit (sec):" Target="{Binding ElementName=txtBoxRule3Time}" Grid.Row="3" Grid.Column="0"/>
             <TextBox x:Name="txtBoxRule3Time" Grid.Row="3" Grid.Column="1" Margin="0,2" Padding="4" TabIndex="3" ToolTip="Set the default countdown duration in seconds for the third rule."/>
         </Grid>
         
