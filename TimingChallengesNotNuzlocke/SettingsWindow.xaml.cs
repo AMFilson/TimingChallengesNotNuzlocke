@@ -3,8 +3,10 @@
 // Date: 2026-12-10
 // DESC: logic for the secondary SettingsWindow. Displays stats, lets the user edit the goal/timers, and lets users save and load files
 
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Runtime.Intrinsics.Arm;
 using System.Security.Policy;
 using System.Text;
@@ -60,9 +62,44 @@ namespace TimingChallengesNotNuzlocke
 
         }
 
+        // Saves the current challenge data + any edited settings to a JSON file picked by the user
         private void ButtonSaveChallenge_Click(object sender, RoutedEventArgs e)
         {
+            // property assignments to update the currentState object with any changes made in the SettingsWindow   
+            currentState.OverallGoal = UpdatedGoal;
+            currentState.FirstRuleTimeLimit = UpdatedFirstTimeLimit;
+            currentState.SecondRuleTimeLimit = UpdatedSecondTimeLimit;
+            currentState.ThirdRuleTimeLimit = UpdatedThirdTimeLimit;
 
+            // Use SaveFileDialog instead of making the user type a file path manually
+            SaveFileDialog saveDialog = new SaveFileDialog
+            {
+                Title = "Save Timing Challenge Data",
+                Filter = "JSON Files (*.json)|*.json|All Files (*.*)|*.*",
+                FilterIndex = 1,
+                DefaultExt = ".json",
+                FileName = "TimingChallengeSaveFile.json",
+                RestoreDirectory = true
+            };
+
+            // Depending on users choice/program errors we need to handle exceptions and display a messagebox if something goes wrong
+            if (saveDialog.ShowDialog() == true)
+            {
+                try
+                {// successful save, display a messagebox to let the user know it worked
+                    dataAccess.SaveChallenge(saveDialog.FileName, currentState);
+                    MessageBox.Show("Challenge data saved successfully.", "Save Complete", MessageBoxButton.OK);
+                }
+                // file access errors
+                catch (IOException ex)
+                {
+                    MessageBox.Show($"A file access error occurred while saving: {ex.Message}");
+                }
+                catch (Exception ex)
+                {// catch-all for any other errors that might occur
+                    MessageBox.Show($"Could not save the challenge file: {ex.Message}");
+                }
+            }
         }
     }
 }
