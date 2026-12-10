@@ -57,5 +57,7 @@ namespace TimingChallengesNotNuzlocke.TimingChallengeClasses
             return $"[Severity {SeverityLevel}/10] {Action}, {Consequence}, duration: {FormattedTimeLimit}";
         }
 
+        
+
     }
 }

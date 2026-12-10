@@ -304,6 +304,7 @@ namespace TimingChallengesNotNuzlocke
                 // Refresh the ListBox to update the displayed time limits on the UI
                 activeRulesList.Items.Refresh();
             }
+
             catch (Exception ex)
             {
                 // I'd like to know exactly where I messed up
