@@ -66,6 +66,11 @@ namespace TimingChallengesNotNuzlocke
         // Saves the current challenge data + any edited settings to a JSON file picked by the user
         private void ButtonSaveChallenge_Click(object sender, RoutedEventArgs e)
         {
+            // Make sure the user didn't leave bad text in the goal or timer boxes before saving
+            if (!TryReadSettingsInputs())
+            {
+                return;
+            }
             // property assignments to update the currentState object with any changes made in the SettingsWindow   
             currentState.OverallGoal = UpdatedGoal;
             currentState.FirstRuleTimeLimit = UpdatedFirstTimeLimit;
@@ -104,7 +109,7 @@ namespace TimingChallengesNotNuzlocke
             }
         }
 
-        // Loads a saved JSON file and passes it back to MainWindow
+        // Loads a saved json file and passes it back to MainWindow
         private void ButtonLoadChallenge_Click(object sender, RoutedEventArgs e)
 
         {   // Use OpenFileDialog to let the user pick a file instead of typing a path manually
@@ -155,6 +160,62 @@ namespace TimingChallengesNotNuzlocke
                     MessageBox.Show($"Could not load the challenge file: {ex.Message}");
                 }
             }
+        
         }
+        // All of this reads the value from each textbox, and checks for valid input before saving or applying any changes.
+        // If any input is invalid, it shows a messagebox and returns false to prevent saving/applying.
+        private bool TryReadSettingsInputs()
+        {
+            // removes any whitespace from goal for challenge textbox and then checks if empty/null
+            string goal = goalTextBox.Text.Trim();
+            if (string.IsNullOrWhiteSpace(goal))
+            {
+                MessageBox.Show("Please enter an overall challenge goal.", "Invalid Goal");
+                goalTextBox.Focus();
+                return false;
+            }
+
+            // Same check repeating for each rule 1/2/3, user must define a time greater than 0 seconds for each rule
+            // If any rule is invalid, it shows a messagebox and returns false to prevent saving/applying.
+            if (!int.TryParse(textBoxRule1Time.Text, out int time1) || time1 <= 0)
+            {
+                MessageBox.Show("Rule 1 time limit must be a whole number greater than 0 seconds.");
+                textBoxRule1Time.Focus();
+                return false;
+            }
+
+            if (!int.TryParse(txtBoxRule2Time.Text, out int time2) || time2 <= 0)
+            {
+                MessageBox.Show("Rule 2 time limit must be a whole number greater than 0 seconds.");
+                txtBoxRule2Time.Focus();
+                return false;
+            }
+
+            if (!int.TryParse(txtBoxRule3Time.Text, out int time3) || time3 <= 0)
+            {
+                MessageBox.Show("Rule 3 time limit must be a whole number greater than 0 seconds.");
+                txtBoxRule3Time.Focus();
+                return false;
+            }
+
+            // Once validated each rule is stored in a local variable so MainWindow can use them
+            UpdatedGoal = goal;
+            UpdatedFirstTimeLimit = time1;
+            UpdatedSecondTimeLimit = time2;
+            UpdatedThirdTimeLimit = time3;
+            return true;
+        }
+
+        // Validates inputs and closes with DialogResult = true so MainWindow applies the new goal/timers
+        private void ButtonApply_Click(object sender, RoutedEventArgs e)
+        {
+            // run the TryReadSettingsInputs() method to validate the inputs before applying changes
+            if (TryReadSettingsInputs())
+            {
+                DialogResult = true;
+                Close();
+            }
+        }
+
     }
 }
