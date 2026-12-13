@@ -17,6 +17,9 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 
 // Need to add this reference else it cant find my Rules.cs class
 // Just telling it where to go, ie. referencing the namespace which is defined at the top of the Rules.cs file
@@ -59,13 +62,23 @@ namespace TimingChallengesNotNuzlocke
 
             InitializeComponent();
 
+            // Set how often the timer ticks (1 sec) and hook up the Tick method once at startup.
+            // Putting += here instead of StartRuleCountdownTimer makes sure loading a save never makes it tick twice as fast.
+            ruleCountdownTimer.Interval = TimeSpan.FromSeconds(decrementRate);
+            ruleCountdownTimer.Tick += RuleCountdownTimerTick;
+
+            // Gotta load the actions and consequences from the JSON files before making any rules
+            // placeholder method call here for now till i can write the logic
+            LoadExternalRuleData();
+
             // Call the GenerateInitialRules method to create the first 3 random rules when the main window initializes
             GenerateInitialRules();
 
-            //connect the activeRules collection to the ListBox in the UI
+            // connect the activeRules collection to the ListBox in the UI
             activeRulesList.ItemsSource = activeRules;
 
-
+            // Sync up the status bar right when the window opens
+ 
             UpdateStatusBar();
 
         }
@@ -80,6 +93,7 @@ namespace TimingChallengesNotNuzlocke
         // the new dataAccess class that will handle all external data for the project
         private List<ActionAndConsequenceStructure> possibleConsequences = new List<ActionAndConsequenceStructure>();
 
+        // technically not constants anymore so fixed naming convention and removed const keyword
         private int firstRuleTimeLimit = 30;
         private int secondRuleTimeLimit = 60;
         private int thirdRuleTimeLimit = 90;
@@ -107,17 +121,16 @@ namespace TimingChallengesNotNuzlocke
             {
 
                 // The objective here is to replicate the code below
-                // I will still generate a random string, but based off the index of the possible lengths
-                int actionIndexValue = randomNumberGenerator.Next(possibleActions.Length);
-                int consequenceIndexValue = randomNumberGenerator.Next(possibleConsequences.Length);
-                // That way I can equate it directly to the severity levels or change implementation methodology easily
-                string action = possibleActions[actionIndexValue];
-                string consequence = possibleConsequences[consequenceIndexValue];
+                // I will still generate a random string since using list instead of arrays
+                //switched from lengths to count
+                int actionIndexValue = randomNumberGenerator.Next(possibleActions.Count);
+                int consequenceIndexValue = randomNumberGenerator.Next(possibleConsequences.Count);
 
-                // define action rating
-                int actionRating = actionRatings[actionIndexValue];
-                // define consequence rating
-                int consequenceRating = consequenceRatings[consequenceIndexValue];
+                // Grab the wording 'Text' and severity number 'Rating from each loaded object
+                string action = possibleActions[actionIndexValue].Text;
+                string consequence = possibleConsequences[consequenceIndexValue].Text;
+                int actionRating = possibleActions[actionIndexValue].Rating;
+                int consequenceRating = possibleConsequences[consequenceIndexValue].Rating;
 
                 // Derive the severity level
                 double average = (actionRating + consequenceRating) / 2.0;
@@ -186,9 +199,9 @@ namespace TimingChallengesNotNuzlocke
             //set completion tracker back to 0
             completedRules = 0;
             // Create 3 random rules with modular time limits and insert the values into the activeRules collection
-            activeRules.Add(CreateRandomRule(FirstRuleTimeLimit));
-            activeRules.Add(CreateRandomRule(SecondRuleTimeLimit));
-            activeRules.Add(CreateRandomRule(ThirdRuleTimeLimit));
+            activeRules.Add(CreateRandomRule(firstRuleTimeLimit));
+            activeRules.Add(CreateRandomRule(secondRuleTimeLimit));
+            activeRules.Add(CreateRandomRule(thirdRuleTimeLimit));
         }
 
         // a function that will be called when a rule's timer runs out,
@@ -376,5 +389,9 @@ namespace TimingChallengesNotNuzlocke
             txtOverallTime.Text = $"Overall Time: {elapsed:hh\\:mm\\:ss}";
             txtCompletedRulesStatus.Text = $"Completed Rules: {completedRules}";
         }
+
+        // Grabs the actions and consequences from our external JSON files at startup.
+        // If a file is missing or broken, it falls back to a basic rule so the program doesn't crash.
+        private void LoadExternalRuleData() { }
     }
 }
