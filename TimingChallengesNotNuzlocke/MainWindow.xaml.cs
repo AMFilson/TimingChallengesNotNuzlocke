@@ -1,6 +1,7 @@
 ﻿// Filename: MainWindow.xaml.cs
 // Author: Andrew Filson Jr
 // Date: 2026-11-01
+// Updated: 2026-12-13
 // DESC: This class contains the main logic of this TimingChallengesNotNuzlocke project. And data for Actions and Consequences.
 
 using System.Collections.ObjectModel;
