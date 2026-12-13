@@ -11,6 +11,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="420"/>
@@ -43,6 +44,15 @@
         </UniformGrid>
 
         <Border BorderBrush="Black" BorderThickness="1" Grid.Row="1" Grid.Column="1" Margin="10,10,10,10" ToolTip="Gameplay footage goes here in post."/>
-        
+        <!-- StatusBar at the bottom showing overall time and completed rules -->
+        <StatusBar Grid.Row="2" Grid.ColumnSpan="2">
+            <StatusBarItem>
+                <TextBox x:Name="txtOverallTime" Text="Overall Time: 00:00:00"  IsReadOnly="True" IsTabStop="False" ToolTip="Displays the total elapsed time for the current challenge."/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBox x:Name="txtCompletedRulesStatus" Text="Completed Rules: 0" IsReadOnly="True" IsTabStop="False" ToolTip="Displays the total number of rules completed so far."/>
+            </StatusBarItem>
+        </StatusBar>
     </Grid>
 </Window>

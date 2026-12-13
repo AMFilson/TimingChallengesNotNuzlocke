@@ -393,5 +393,7 @@ namespace TimingChallengesNotNuzlocke
                 "Completed Rules");
         
          }
+
+
     }
 }
