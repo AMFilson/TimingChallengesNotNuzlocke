@@ -21,6 +21,8 @@ using System.Windows.Threading;
 // Just telling it where to go, ie. referencing the namespace which is defined at the top of the Rules.cs file
 using TimingChallengesNotNuzlocke.TimingChallengeClasses;
 
+using TimingChallengesNotNuzlocke.TimingChallengeClasses.DataClasses;
+
 namespace TimingChallengesNotNuzlocke
 {
     /// <summary>
@@ -41,14 +43,7 @@ namespace TimingChallengesNotNuzlocke
         // is currently active or not, this will be used to pause and unpause all timers.
         private bool isChallengeActive = false;
 
-        // 3 properties for the time limits of the 3 rules so I can remove the hardcoded values
-        // and make it easier to change them in the future.
-        // 5min in seconds
-        private const int FirstRuleTimeLimit = 30;
-        // 10min in seconds
-        private const int SecondRuleTimeLimit = 60;
-        // 15min in seconds
-        private const int ThirdRuleTimeLimit = 90;
+        // 3 properties for the time limits of the 3 rules removed, its external data now
 
         // Variable to store all completed rules
         private int completedRules = 0;
@@ -68,52 +63,29 @@ namespace TimingChallengesNotNuzlocke
 
             //connect the activeRules collection to the ListBox in the UI
             activeRulesList.ItemsSource = activeRules;
+
+
+            UpdateStatusBar();
+
         }
 
-        // A one dimensional array of all possible actions which can trigger a consequence during a timing challenge.
-        // I personally enjoy nuzlockes those are always fun to watch on youtube.
-        // In the future I'd like to add positive consequences as well
-        private string[] possibleActions = new string[]
-        {
 
-            "If you touch fire",
-            "If you kiss a frog",
-            "If you screw the pooch",
-            "If you smoke a mysterious green plant",
-            "If you eat a poisonous mushroom",
-            "If you fall",
-            "If you die",
-            "If you drink a potion",
-            "If you hurt a cat",
-            "If you meet a mermaid"
-        };
+        private readonly AccessExternalData dataAccess = new AccessExternalData();
 
-        // random severity ratings corresponding to each rule
-        private readonly int[] actionRatings =
-        {
-            10, 7, 1, 4, 5, 8, 4, 6, 10, 2
-        };
+        // replacing the 2 arrays for possible actions and their ratings with a list reference to
+        // the new dataAccess class that will handle all external data for the project
+        private List<ActionAndConsequenceStructure> possibleActions = new List<ActionAndConsequenceStructure>();
+        // replacing the 2 arrays for possible consequences and their ratings with a list reference to
+        // the new dataAccess class that will handle all external data for the project
+        private List<ActionAndConsequenceStructure> possibleConsequences = new List<ActionAndConsequenceStructure>();
 
-        // A simple array of all possible consequences which can be triggered by a specific action during a timing challenge.
-        private string[] possibleConsequences = new string[]
-        {
-            "discard three shields",
-            "fight without any armor",
-            "fight without any weapons",
-            "play using your feet",
-            "play blindfolded",
-            "discard all healing items",
-            "run away from all enemies",
-            "discard all items but one",
-            "restart from your last checkpoint"
-        };
+        private int firstRuleTimeLimit = 30;
+        private int secondRuleTimeLimit = 60;
+        private int thirdRuleTimeLimit = 90;
 
-        // Severity is calculated based on an avg value derived from the values assigned to each
-        // action and consequence when combined to create a new rule
-        private readonly int[] consequenceRatings =
-        {
-            5, 8, 9, 7, 4, 6, 5, 8, 9
-        };
+        private bool isChallengeStarted = false;
+        private int totalElapsedSeconds = 0;
+        private string overallGoal = "Complete as many rules successfully as possible";
 
         // I need an object for random number generation to select a random action and consequence from the arrays above.
         // As well as for setting timers
@@ -394,6 +366,14 @@ namespace TimingChallengesNotNuzlocke
         
          }
 
-
+        // Updates the overall time and completed rules shown in the bottom StatusBar
+        private void UpdateStatusBar()
+        {
+            TimeSpan elapsed = TimeSpan.FromSeconds(totalElapsedSeconds);
+            // update the content of the TextBox controls in the StatusBar
+            // with the formatted elapsed time and completed rules count
+            txtOverallTime.Text = $"Overall Time: {elapsed:hh\\:mm\\:ss}";
+            txtCompletedRulesStatus.Text = $"Completed Rules: {completedRules}";
+        }
     }
 }
