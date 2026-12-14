@@ -26,8 +26,8 @@
             <Label Content="_Username:" Target="{Binding ElementName=txtBoxUsername}" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,6,0"/>
             <TextBox x:Name="txtBoxUsername" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0" Padding="4" TabIndex="0" ToolTip="Enter the player username to save with this challenge."/>
 
-            <Label Content="_Overall Goal:" Target="{Binding ElementName=txtBoxGoal}" Grid.Column="2" VerticalAlignment="Center" Margin="0,0,6,0"/>
-            <TextBox x:Name="txtBoxGoal" Grid.Column="3" VerticalAlignment="Center" Padding="4" TabIndex="1" ToolTip="Enter the main goal you want to achieve during this challenge."/>
+            <Label Content="_Overall Goal:" Target="{Binding ElementName=txtBoxGoal}" Grid.Column="2" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <TextBox x:Name="txtBoxGoal" Grid.Column="3" VerticalAlignment="Center" Padding="4" TabIndex="1" TextWrapping="Wrap" ToolTip="Enter the main goal you want to achieve during this challenge."/>
         </Grid>
 
         <!-- Row 1: Statistics (left) and Rule Time Limits (right) in 4 columns -->
