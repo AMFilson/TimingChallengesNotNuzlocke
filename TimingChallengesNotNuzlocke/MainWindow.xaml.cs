@@ -454,7 +454,8 @@ namespace TimingChallengesNotNuzlocke
             };
         }
 
-        // Keeps the Start and Pause/Resume buttons accurate whether the user clicked Start or loaded a save file
+        // Keeps the Start and Pause/Resume buttons accurate
+        // whether the user clicked Start or loaded a save file
         private void UpdateControlState()
         {
             // Disable Start Challenge once the challenge has started
@@ -471,6 +472,68 @@ namespace TimingChallengesNotNuzlocke
             {
                 pauseAllTimersButton.Content = "_Resume All Timers";
             }
+        }
+
+        // Packs all info about current state of program into one
+        // ChallengeSaveData object so we can pass it to SettingsWindow
+        private ChallengeSaveData BuildCurrentSaveData()
+        {
+            return new ChallengeSaveData
+            {
+                OverallGoal = overallGoal,
+                CompletedRules = completedRules,
+                TotalElapsedSeconds = totalElapsedSeconds,
+                IsChallengeStarted = isChallengeStarted,
+                IsChallengeActive = isChallengeActive,
+                FirstRuleTimeLimit = firstRuleTimeLimit,
+                SecondRuleTimeLimit = secondRuleTimeLimit,
+                ThirdRuleTimeLimit = thirdRuleTimeLimit,
+
+                // Convert the activeRules ObservableCollection to a List of SavedRule objects for serialization
+                ActiveRules = dataAccess.ConvertToSavedRules(activeRules)
+            };
+        }
+
+        // Takes a loaded ChallengeSaveData object and puts all its values back onto MainWindow
+        private void ApplyLoadedSaveData(ChallengeSaveData loadedData)
+        {
+            // Stop the timer for a second while we swap everything out
+            ruleCountdownTimer.Stop();
+
+            overallGoal = loadedData.OverallGoal;
+            completedRules = loadedData.CompletedRules;
+            totalElapsedSeconds = loadedData.TotalElapsedSeconds;
+            firstRuleTimeLimit = loadedData.FirstRuleTimeLimit;
+            secondRuleTimeLimit = loadedData.SecondRuleTimeLimit;
+            thirdRuleTimeLimit = loadedData.ThirdRuleTimeLimit;
+            isChallengeStarted = loadedData.IsChallengeStarted;
+            isChallengeActive = loadedData.IsChallengeActive;
+
+            // Clear and repopulate the existing activeRules list instead of making a new one,
+            // otherwise activeRulesList in the UI would still be stuck watching the old list
+            activeRules.Clear();
+            ObservableCollection<Rule> restoredRules = dataAccess.ConvertToActiveRules(loadedData.ActiveRules);
+            foreach (Rule rule in restoredRules)
+            {
+                activeRules.Add(rule);
+            }
+
+            activeRulesList.Items.Refresh();
+
+            // If the saved game had already started, start the timer back up
+            if (isChallengeStarted)
+            {
+                ruleCountdownTimer.Start();
+            }
+            // whenever this method runs the UI needs to be updated to reflect the loaded save data
+            UpdateControlState();
+            UpdateStatusBar();
+        }
+        // Open the settings window from the main window,
+        // passing in the current save data and a callback to apply any changes made in settings.
+        private void ButtonOpenSettings_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

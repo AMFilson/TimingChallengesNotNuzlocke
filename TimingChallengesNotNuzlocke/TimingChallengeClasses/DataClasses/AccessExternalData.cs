@@ -38,6 +38,7 @@ namespace TimingChallengesNotNuzlocke.TimingChallengeClasses.DataClasses
             return JsonSerializer.Deserialize<List<ActionAndConsequenceStructure>>(jsonString, jsonSerializerOptions);
         }
 
+        // Method to load the ConsequenceOptions.json file at boot
         public List<ActionAndConsequenceStructure>? LoadConsequenceOptions()
         {
             // Read the JSON file and deserialize it into a list of ActionAndConsequenceStructure objects
