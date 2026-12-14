@@ -77,8 +77,11 @@ namespace TimingChallengesNotNuzlocke
             // connect the activeRules collection to the ListBox in the UI
             activeRulesList.ItemsSource = activeRules;
 
+            // Update the control states based on loaded saved data or initial state,
+            // this will disable the Start button and enable Pause if a save is loaded
+            UpdateControlState();
+
             // Sync up the status bar right when the window opens
- 
             UpdateStatusBar();
 
         }
@@ -230,28 +233,25 @@ namespace TimingChallengesNotNuzlocke
         {
             try
             {
-                // I'm placing a try catch here since the to catch any ArgumentOutofRange exceptions That could occur 
-                // Set the timer interval to whatever in seconds using FromSeconds() method
-                ruleCountdownTimer.Interval = TimeSpan.FromSeconds(decrementRate);
-                // Subscribe to the Tick event of the timer
-                // ruleCountdownTimer.Tick serves as an event here, firing off based on decrement rate defined in interval
-                // += says every time this event fires run the corresponding method RuleCountDownTimerTick
-                // No need to add the () at the end of RuleCountDownTimerTick since I have it setup as an event handler
-                // Rather than your typical function
-                ruleCountdownTimer.Tick += RuleCountdownTimerTick;
-                // need this boolean as true else the timer will not start and the rules will not be updated
+                // Flip both flags to true so we know the challenge started and isn't paused
+                isChallengeStarted = true;
                 isChallengeActive = true;
-                // Start the timer
                 ruleCountdownTimer.Start();
+
+                // UpdateControlState() handles disabling Start and enabling Pause now
+                // Moved that out of ButtonStartChallenge so loading a save file can reuse the exact same logic
+                UpdateControlState();
             }
             catch (ArgumentOutOfRangeException)
             {
                 MessageBox.Show($"Wallahi bro, an ArgumentOutOfRange exception occurred");
 
             }
-            catch (ArgumentException)
+            // idk why i did an argument exception here but converted to a general exception catch
+            // since I dont know what else could go wrong
+            catch (Exception)
             {
-                MessageBox.Show($"A genernal Argument Exception occurred");
+                MessageBox.Show($"A genernal Exception occurred");
 
             }
         }
@@ -315,11 +315,10 @@ namespace TimingChallengesNotNuzlocke
         {
             // Set the parameters, create a timer, and start the countdown for all rules.
             StartRuleCountdownTimer();
-            // Disable the Start Challenge button after starting the challenge
-            if (sender is Button startChallengeButton)
-            {
-                startChallengeButton.IsEnabled = false;
-            }
+            // Removed the old "if (sender is Button startChallengeButton)" disable logic from here
+            // because UpdateControlStates() now is used to disable startChallengeButton using its x:Name,
+    
+          
 
         }
 
@@ -327,13 +326,19 @@ namespace TimingChallengesNotNuzlocke
         private void ButtonPauseTimers(object sender, RoutedEventArgs e)
         {
 
+            // Don't let the user pause/resume if they haven't even started the challenge yet
+            if (!isChallengeStarted)
+            {
+                MessageBox.Show("Start the challenge first before trying to pause or resume the timers.");
+                return;
+            }
+
             //flip flop, hip hop
             isChallengeActive = !isChallengeActive;
-
-            if (sender is Button button)
-            {
-                button.Content = isChallengeActive ? "_Pause All Timers" : "_Start All Timers";
-            }
+            //removed old logic that was checking the button content
+            //to determine if it should pause or resume, now just calls UpdateControlState()
+            //to handle the button content and enabled state
+            UpdateControlState();
         }
 
         // An event handler that will replace the last created rule with a new random rule
@@ -392,6 +397,71 @@ namespace TimingChallengesNotNuzlocke
 
         // Grabs the actions and consequences from our external JSON files at startup.
         // If a file is missing or broken, it falls back to a basic rule so the program doesn't crash.
-        private void LoadExternalRuleData() { }
+        private void LoadExternalRuleData()
+        {
+            try
+            {
+                List<ActionAndConsequenceStructure>? loadedActions = dataAccess.LoadActionOptions();
+                List<ActionAndConsequenceStructure>? loadedConsequences = dataAccess.LoadConsequenceOptions();
+
+                // Make sure neither file came back empty/null before trying to use them
+                if (loadedActions == null || loadedActions.Count == 0 || loadedConsequences == null || loadedConsequences.Count == 0)
+                {
+                    MessageBox.Show("One of the external rule files was empty. Using fallback defaults instead.", "Data Load Warning");
+                    LoadFallbackRuleData();
+                    return;
+                }
+
+                possibleActions = loadedActions;
+                possibleConsequences = loadedConsequences;
+            }
+            catch (FileNotFoundException ex)
+            {   // If the file is missing, show a message and load fallback data
+                MessageBox.Show($"Could not find an external data file: {ex.Message}\nUsing fallback defaults instead.", "Missing Data File");
+                LoadFallbackRuleData();
+            }
+            catch (JsonException ex)
+            {   // If the JSON is malformed, show a message and load fallback data
+                MessageBox.Show($"One of the JSON data files is formatted wrong: {ex.Message}\nUsing fallback defaults instead.", "Invalid Data File");
+                LoadFallbackRuleData();
+            }
+            catch (Exception ex)
+            {   // Catch any other unexpected exceptions and load fallback data
+                MessageBox.Show($"Something went wrong loading actions/consequences: {ex.Message}\nUsing fallback defaults instead.", "Data Load Warning");
+                LoadFallbackRuleData();
+            }
+        }
+
+        // Just a bare-minimum backup rule in case the JSON files are missing
+        private void LoadFallbackRuleData()
+        {
+            possibleActions = new List<ActionAndConsequenceStructure>
+            {
+                new ActionAndConsequenceStructure("If you use three potions", 8)
+            };
+            possibleConsequences = new List<ActionAndConsequenceStructure>
+            {
+                new ActionAndConsequenceStructure("remove all armor", 5)
+            };
+        }
+
+        // Keeps the Start and Pause/Resume buttons accurate whether the user clicked Start or loaded a save file
+        private void UpdateControlState()
+        {
+            // Disable Start Challenge once the challenge has started
+            // and re-enable it if a non-started save is loaded
+            startChallengeButton.IsEnabled = !isChallengeStarted;
+            // Don't let the Pause button be used until the challenge has actually started
+            pauseAllTimersButton.IsEnabled = isChallengeStarted;
+
+            if (isChallengeActive)
+            {
+                pauseAllTimersButton.Content = "_Pause All Timers";
+            }
+            else
+            {
+                pauseAllTimersButton.Content = "_Resume All Timers";
+            }
+        }
     }
 }
