@@ -1,14 +1,4 @@
-﻿/*
-  // Filename: actionOptions.json
-// Author: Andrew Filson Jr
-// Date: 2026-12-10
-// DESC: external json file that will contain all the possible actions and accompanying ratings
-// this file will be read in by the main program and used to determine what actions are available to the player at any given time
-// can be used to add new actions or modify existing ones without having to change the main program code
-// Just gotta be sure to load the appropriate file since consequences will follow same json format and will be loaded in the same way
-*/
-
-[ // json object with two properties, Text and Rating, will replace parallel arrays in the main program
+﻿[
   {
 
     "Text": "If you touch fire",

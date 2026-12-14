@@ -529,11 +529,34 @@ namespace TimingChallengesNotNuzlocke
             UpdateControlState();
             UpdateStatusBar();
         }
+
         // Open the settings window from the main window,
-        // passing in the current save data and a callback to apply any changes made in settings.
+        // passing in the current save data and a callback to apply any changes made in settings
         private void ButtonOpenSettings_Click(object sender, RoutedEventArgs e)
         {
+            // Grab a snapshot of where the challenge is at right now and pass it into SettingsWindow
+            ChallengeSaveData snapshot = BuildCurrentSaveData();
+            SettingsWindow settingsWindow = new SettingsWindow(snapshot);
 
+            // ShowDialog pauses here until the settings window is closed
+            // If it returns true, the user clicked Apply Changes or Load File
+            // if they just hit the x button or cancel then nothing happens and it returns false
+            if (settingsWindow.ShowDialog() == true)
+            {
+                // If they loaded a save file inside settings window, swap the whole challenge over to that file
+                if (settingsWindow.LoadedChallengeData != null)
+                {
+                    ApplyLoadedSaveData(settingsWindow.LoadedChallengeData);
+                }
+                else
+                {
+                    // Otherwise they hit Apply Changes, so save the new goal and rule durations
+                    overallGoal = settingsWindow.UpdatedGoal;
+                    firstRuleTimeLimit = settingsWindow.UpdatedFirstTimeLimit;
+                    secondRuleTimeLimit = settingsWindow.UpdatedSecondTimeLimit;
+                    thirdRuleTimeLimit = settingsWindow.UpdatedThirdTimeLimit;
+                }
+            }
         }
     }
 }
