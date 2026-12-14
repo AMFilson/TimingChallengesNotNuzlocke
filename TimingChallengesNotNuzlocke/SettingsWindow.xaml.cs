@@ -78,6 +78,7 @@ namespace TimingChallengesNotNuzlocke
                 return;
             }
             // property assignments to update the currentState object with any changes made in the SettingsWindow   
+            currentState.Username = UpdatedUsername;
             currentState.OverallGoal = UpdatedGoal;
             currentState.FirstRuleTimeLimit = UpdatedFirstTimeLimit;
             currentState.SecondRuleTimeLimit = UpdatedSecondTimeLimit;
@@ -172,11 +173,22 @@ namespace TimingChallengesNotNuzlocke
         // If any input is invalid, it shows a messagebox and returns false to prevent saving/applying.
         private bool TryReadSettingsInputs()
         {
+            // removes any whitespace from goal for username textbox and then checks if empty/null
+            string username = txtBoxUsername.Text.Trim();
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                // If the username is empty or whitespace, show a messagebox
+                // then focus to the username textbox so the user can fix it before saving/applying changes
+                // same logic is applied to all if statements below for each rule and goal
+                MessageBox.Show("Please enter a username.");
+                txtBoxUsername.Focus();
+                return false;
+            }
             // removes any whitespace from goal for challenge textbox and then checks if empty/null
             string goal = txtBoxGoal.Text.Trim();
             if (string.IsNullOrWhiteSpace(goal))
             {
-                MessageBox.Show("Please enter an overall challenge goal.", "Invalid Goal");
+                MessageBox.Show("Please enter an overall challenge goal.");
                 txtBoxGoal.Focus();
                 return false;
             }
@@ -205,6 +217,7 @@ namespace TimingChallengesNotNuzlocke
             }
 
             // Once validated each rule is stored in a local variable so MainWindow can use them
+            UpdatedUsername = username;
             UpdatedGoal = goal;
             UpdatedFirstTimeLimit = time1;
             UpdatedSecondTimeLimit = time2;

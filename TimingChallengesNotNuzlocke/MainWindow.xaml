@@ -24,11 +24,8 @@
         <ListBox x:Name="activeRulesList" Grid.Row="1" Grid.Column="0" d:ItemsSource="{d:SampleData ItemCount=3}" Margin="10,40,10,120" ScrollViewer.HorizontalScrollBarVisibility="Disabled" TabIndex="0" ToolTip="Displays all active rules of the Game.">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <StackPanel Orientation="Horizontal">
-                        <!--By using binding with no assignments it defaults to my Rules.toString() overridden method-->
-                        <TextBlock Text="{Binding}" Margin="2" TextWrapping="Wrap" />
-
-                    </StackPanel>
+                    <!--By using binding with no assignments it defaults to my Rules.toString() overridden method-->
+                    <TextBlock Text="{Binding}" Margin="2" TextWrapping="Wrap" />
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
