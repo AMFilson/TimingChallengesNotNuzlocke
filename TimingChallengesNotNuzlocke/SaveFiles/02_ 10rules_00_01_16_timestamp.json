@@ -1,0 +1,42 @@
+{
+  "OverallGoal": "Complete as many rules successfully as possible",
+  "CompletedRules": 10,
+  "TotalElapsedSeconds": 76,
+  "IsChallengeStarted": true,
+  "IsChallengeActive": true,
+  "FirstRuleTimeLimit": 11,
+  "SecondRuleTimeLimit": 13,
+  "ThirdRuleTimeLimit": 3,
+  "ActiveRules": [
+    {
+      "RuleType": "Severity",
+      "TimeLimit": 3,
+      "InitialTimeLimit": 11,
+      "Action": "If you drink a potion",
+      "Consequence": "discard all items but one",
+      "ActionRating": 6,
+      "ConsequenceRating": 8,
+      "SeverityLevel": 7
+    },
+    {
+      "RuleType": "Severity",
+      "TimeLimit": 7,
+      "InitialTimeLimit": 13,
+      "Action": "If you die",
+      "Consequence": "discard all healing items",
+      "ActionRating": 4,
+      "ConsequenceRating": 6,
+      "SeverityLevel": 5
+    },
+    {
+      "RuleType": "Severity",
+      "TimeLimit": 2,
+      "InitialTimeLimit": 3,
+      "Action": "If you meet a mermaid",
+      "Consequence": "fight without any weapons",
+      "ActionRating": 2,
+      "ConsequenceRating": 9,
+      "SeverityLevel": 6
+    }
+  ]
+}

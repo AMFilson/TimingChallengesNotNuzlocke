@@ -1,0 +1,43 @@
+{
+  "Username": "Miggy",
+  "OverallGoal": "Do your best and have fun",
+  "CompletedRules": 11,
+  "TotalElapsedSeconds": 47,
+  "IsChallengeStarted": true,
+  "IsChallengeActive": true,
+  "FirstRuleTimeLimit": 3,
+  "SecondRuleTimeLimit": 6,
+  "ThirdRuleTimeLimit": 7,
+  "ActiveRules": [
+    {
+      "RuleType": "Standard",
+      "TimeLimit": 4,
+      "InitialTimeLimit": 6,
+      "Action": "If you screw the pooch",
+      "Consequence": "restart from your last checkpoint",
+      "ActionRating": 0,
+      "ConsequenceRating": 0,
+      "SeverityLevel": 0
+    },
+    {
+      "RuleType": "Standard",
+      "TimeLimit": 6,
+      "InitialTimeLimit": 7,
+      "Action": "If you meet a mermaid",
+      "Consequence": "restart from your last checkpoint",
+      "ActionRating": 0,
+      "ConsequenceRating": 0,
+      "SeverityLevel": 0
+    },
+    {
+      "RuleType": "Severity",
+      "TimeLimit": 2,
+      "InitialTimeLimit": 3,
+      "Action": "If you meet a mermaid",
+      "Consequence": "discard three shields",
+      "ActionRating": 2,
+      "ConsequenceRating": 5,
+      "SeverityLevel": 4
+    }
+  ]
+}

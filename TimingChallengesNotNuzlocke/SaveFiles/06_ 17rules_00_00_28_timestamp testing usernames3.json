@@ -1,0 +1,43 @@
+{
+  "Username": "Rudeus",
+  "OverallGoal": "Do your best and have fun",
+  "CompletedRules": 17,
+  "TotalElapsedSeconds": 28,
+  "IsChallengeStarted": true,
+  "IsChallengeActive": true,
+  "FirstRuleTimeLimit": 3,
+  "SecondRuleTimeLimit": 6,
+  "ThirdRuleTimeLimit": 9,
+  "ActiveRules": [
+    {
+      "RuleType": "Severity",
+      "TimeLimit": 2,
+      "InitialTimeLimit": 9,
+      "Action": "If you smoke a mysterious green plant",
+      "Consequence": "run away from all enemies",
+      "ActionRating": 4,
+      "ConsequenceRating": 5,
+      "SeverityLevel": 5
+    },
+    {
+      "RuleType": "Severity",
+      "TimeLimit": 5,
+      "InitialTimeLimit": 6,
+      "Action": "If you screw the pooch",
+      "Consequence": "fight without any armor",
+      "ActionRating": 1,
+      "ConsequenceRating": 8,
+      "SeverityLevel": 5
+    },
+    {
+      "RuleType": "Standard",
+      "TimeLimit": 2,
+      "InitialTimeLimit": 3,
+      "Action": "If you eat a poisonous mushroom",
+      "Consequence": "restart from your last checkpoint",
+      "ActionRating": 0,
+      "ConsequenceRating": 0,
+      "SeverityLevel": 0
+    }
+  ]
+}

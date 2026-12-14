@@ -1,0 +1,42 @@
+{
+  "OverallGoal": "Complete as many rules successfully as possible",
+  "CompletedRules": 16,
+  "TotalElapsedSeconds": 169,
+  "IsChallengeStarted": true,
+  "IsChallengeActive": false,
+  "FirstRuleTimeLimit": 11,
+  "SecondRuleTimeLimit": 77,
+  "ThirdRuleTimeLimit": 33,
+  "ActiveRules": [
+    {
+      "RuleType": "Standard",
+      "TimeLimit": 35,
+      "InitialTimeLimit": 77,
+      "Action": "If you die",
+      "Consequence": "run away from all enemies",
+      "ActionRating": 0,
+      "ConsequenceRating": 0,
+      "SeverityLevel": 0
+    },
+    {
+      "RuleType": "Severity",
+      "TimeLimit": 12,
+      "InitialTimeLimit": 33,
+      "Action": "If you die",
+      "Consequence": "play using your feet",
+      "ActionRating": 4,
+      "ConsequenceRating": 7,
+      "SeverityLevel": 6
+    },
+    {
+      "RuleType": "Severity",
+      "TimeLimit": 8,
+      "InitialTimeLimit": 11,
+      "Action": "If you fall",
+      "Consequence": "play using your feet",
+      "ActionRating": 8,
+      "ConsequenceRating": 7,
+      "SeverityLevel": 8
+    }
+  ]
+}

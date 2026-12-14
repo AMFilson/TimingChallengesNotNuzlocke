@@ -1,0 +1,42 @@
+{
+  "OverallGoal": "Complete as many rules successfully as possible",
+  "CompletedRules": 0,
+  "TotalElapsedSeconds": 0,
+  "IsChallengeStarted": false,
+  "IsChallengeActive": false,
+  "FirstRuleTimeLimit": 30,
+  "SecondRuleTimeLimit": 60,
+  "ThirdRuleTimeLimit": 90,
+  "ActiveRules": [
+    {
+      "RuleType": "Severity",
+      "TimeLimit": 30,
+      "InitialTimeLimit": 30,
+      "Action": "If you touch fire",
+      "Consequence": "discard all items but one",
+      "ActionRating": 10,
+      "ConsequenceRating": 8,
+      "SeverityLevel": 9
+    },
+    {
+      "RuleType": "Standard",
+      "TimeLimit": 60,
+      "InitialTimeLimit": 60,
+      "Action": "If you kiss a frog",
+      "Consequence": "restart from your last checkpoint",
+      "ActionRating": 0,
+      "ConsequenceRating": 0,
+      "SeverityLevel": 0
+    },
+    {
+      "RuleType": "Standard",
+      "TimeLimit": 90,
+      "InitialTimeLimit": 90,
+      "Action": "If you touch fire",
+      "Consequence": "discard three shields",
+      "ActionRating": 0,
+      "ConsequenceRating": 0,
+      "SeverityLevel": 0
+    }
+  ]
+}
