@@ -103,9 +103,13 @@ namespace TimingChallengesNotNuzlocke
         private int secondRuleTimeLimit = 60;
         private int thirdRuleTimeLimit = 90;
 
+
         private bool isChallengeStarted = false;
         private int totalElapsedSeconds = 0;
-        private string overallGoal = "Complete as many rules successfully as possible";
+        // The overall goal of the timing challenge, set in the settings window and displayed in the main window
+        private string overallGoal = "Do your best and have fun";
+        // stores the players username for display in the main window and for saving/loading challenge data
+        private string username = "Miggy";
 
         // I need an object for random number generation to select a random action and consequence from the arrays above.
         // As well as for setting timers
@@ -480,6 +484,7 @@ namespace TimingChallengesNotNuzlocke
         {
             return new ChallengeSaveData
             {
+                Username = username,
                 OverallGoal = overallGoal,
                 CompletedRules = completedRules,
                 TotalElapsedSeconds = totalElapsedSeconds,
@@ -500,6 +505,7 @@ namespace TimingChallengesNotNuzlocke
             // Stop the timer for a second while we swap everything out
             ruleCountdownTimer.Stop();
 
+            username = loadedData.Username;
             overallGoal = loadedData.OverallGoal;
             completedRules = loadedData.CompletedRules;
             totalElapsedSeconds = loadedData.TotalElapsedSeconds;
@@ -571,6 +577,7 @@ namespace TimingChallengesNotNuzlocke
                     }
 
                     // Save the new goal and rule durations from SettingsWindow
+                    username = settingsWindow.UpdatedUsername;
                     overallGoal = settingsWindow.UpdatedGoal;
                     firstRuleTimeLimit = settingsWindow.UpdatedFirstTimeLimit;
                     secondRuleTimeLimit = settingsWindow.UpdatedSecondTimeLimit;

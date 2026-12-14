@@ -34,6 +34,7 @@ namespace TimingChallengesNotNuzlocke
         private readonly ChallengeSaveData currentState;
 
         // Public properties so MainWindow can grab the updated goal and durations after this window closes
+        public string UpdatedUsername { get; set; } = "";
         public string UpdatedGoal { get; set; } = "";
         public int UpdatedFirstTimeLimit { get; set; }
         public int UpdatedSecondTimeLimit { get; set; }
@@ -47,10 +48,15 @@ namespace TimingChallengesNotNuzlocke
         {
             InitializeComponent();
 
+            // store the values of each property of the ChallengeSaveData object passed in
+            // from MainWindow so we can save it if the user clicks Save
             currentState = challengeCurrentState;
+            // Store the current username so MainWindow can grab it after this window closes    
+            UpdatedUsername = currentState.Username;
 
             // Fill the editable boxes with whatever values MainWindow currently has
-            goalTextBox.Text = currentState.OverallGoal;
+            txtBoxUsername.Text = currentState.Username;
+            txtBoxGoal.Text = currentState.OverallGoal;
             textBoxRule1Time.Text = currentState.FirstRuleTimeLimit.ToString();
             txtBoxRule2Time.Text = currentState.SecondRuleTimeLimit.ToString();
             txtBoxRule3Time.Text = currentState.ThirdRuleTimeLimit.ToString();
@@ -167,11 +173,11 @@ namespace TimingChallengesNotNuzlocke
         private bool TryReadSettingsInputs()
         {
             // removes any whitespace from goal for challenge textbox and then checks if empty/null
-            string goal = goalTextBox.Text.Trim();
+            string goal = txtBoxGoal.Text.Trim();
             if (string.IsNullOrWhiteSpace(goal))
             {
                 MessageBox.Show("Please enter an overall challenge goal.", "Invalid Goal");
-                goalTextBox.Focus();
+                txtBoxGoal.Focus();
                 return false;
             }
 
