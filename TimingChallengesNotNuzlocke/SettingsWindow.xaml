@@ -86,13 +86,13 @@
             <!-- Row0: Save and load buttons -->
             <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
                 <Button x:Name="bttnSave" Content="_Save To File" Width="150" Margin="6,0" Padding="10,6" TabIndex="4" Click="ButtonSaveChallenge_Click" ToolTip="Save the current challenge rules, goal, settings, and statistics to a JSON file."/>
-                <Button x:Name="bttnLoad" Content="_Load File" Width="150" Padding="10,6" TabIndex="5" Click="ButtonLoadChallenge_Click" ToolTip="Load a previously saved challenge from a JSON file."/>
+                <Button x:Name="bttnLoad" Content="_Load File" Width="150" Margin="6,0" Padding="10,6" TabIndex="5" Click="ButtonLoadChallenge_Click" ToolTip="Load a previously saved challenge from a JSON file."/>
             </StackPanel>
             
             <!-- StackPanel 2: Window Actions (Apply and Cancel) -->
             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
                 <Button x:Name="bttnApplyChanges" Content="_Apply Changes" Width="150" Margin="6,0" Padding="10,6" TabIndex="6" IsDefault="True"  Click="ButtonApply_Click" ToolTip="Apply the updated goal and rule time limits and return to the main window."/>
-                <Button x:Name="bttnCancel" Content="_Cancel" Width="150" Margin="6,0" Padding="10,6" TabIndex="7" IsCancel="True" ToolTip="Close this window without applying changes."/>
+                <Button x:Name="bttnCancel" Content="_Cancel" Width="150" Margin="6,0" Padding="10,6" TabIndex="7" IsCancel="True" ToolTip="Close this window without applying changes." Click="bttnCancel_Click"/>
             </StackPanel>
          </Grid>
     

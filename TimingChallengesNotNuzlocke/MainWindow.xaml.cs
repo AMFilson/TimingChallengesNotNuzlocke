@@ -47,8 +47,6 @@ namespace TimingChallengesNotNuzlocke
         // is currently active or not, this will be used to pause and unpause all timers.
         private bool isChallengeActive = false;
 
-        // 3 properties for the time limits of the 3 rules removed, its external data now
-
         // Variable to store all completed rules
         private int completedRules = 0;
 
@@ -99,6 +97,8 @@ namespace TimingChallengesNotNuzlocke
         private List<ActionAndConsequenceStructure> possibleConsequences = new List<ActionAndConsequenceStructure>();
 
         // technically not constants anymore so fixed naming convention and removed const keyword
+        // can now be modified by user via settingswindow and saved to a file,
+        // but still private so no one else can modify them outside of permitted methods
         private int firstRuleTimeLimit = 30;
         private int secondRuleTimeLimit = 60;
         private int thirdRuleTimeLimit = 90;
@@ -536,7 +536,18 @@ namespace TimingChallengesNotNuzlocke
         {
             // Grab a snapshot of where the challenge is at right now and pass it into SettingsWindow
             ChallengeSaveData snapshot = BuildCurrentSaveData();
+            // Create a new instance of the SettingsWindow, passing in the snapshot of current save data as a parameter to the constructor
             SettingsWindow settingsWindow = new SettingsWindow(snapshot);
+            // define a variable to check the existing value of isChallengeActive before opening the settings window
+            // This is so you can pause any timers running when interacting with submenus and then resume them when you close the settings window
+            bool wasProgramActiveBeforeSubmenu = isChallengeActive;
+
+            if (wasProgramActiveBeforeSubmenu == true)
+            {
+                // Pause the program/challenge timers while the settings window is open
+                isChallengeActive = false;
+                UpdateControlState();
+            }
 
             // ShowDialog pauses here until the settings window is closed
             // If it returns true, the user clicked Apply Changes or Load File
@@ -550,12 +561,45 @@ namespace TimingChallengesNotNuzlocke
                 }
                 else
                 {
-                    // Otherwise they hit Apply Changes, so save the new goal and rule durations
+                    // Set a variable to track if any of the time limits were changed, so I can update the active rules accordingly
+                    bool timeLimitsChanged = false;
+
+                    // Check if any of the 3 rule durations are different from what we had before
+                    if (firstRuleTimeLimit != settingsWindow.UpdatedFirstTimeLimit || secondRuleTimeLimit != settingsWindow.UpdatedSecondTimeLimit || thirdRuleTimeLimit != settingsWindow.UpdatedThirdTimeLimit)
+                    {
+                        timeLimitsChanged = true;
+                    }
+
+                    // Save the new goal and rule durations from SettingsWindow
                     overallGoal = settingsWindow.UpdatedGoal;
                     firstRuleTimeLimit = settingsWindow.UpdatedFirstTimeLimit;
                     secondRuleTimeLimit = settingsWindow.UpdatedSecondTimeLimit;
                     thirdRuleTimeLimit = settingsWindow.UpdatedThirdTimeLimit;
+
+                    // If timeLimitsChanged is true, apply the new times to the 3 active rules right away and refresh the ListBox
+                    // If they only changed the goal, then nothing is done to modify the timersof any active rules
+                    if (timeLimitsChanged == true && activeRules.Count >= 3)
+                    {
+                        activeRules[0].InitialTimeLimit = firstRuleTimeLimit;
+                        activeRules[0].TimeLimit = firstRuleTimeLimit;
+
+                        activeRules[1].InitialTimeLimit = secondRuleTimeLimit;
+                        activeRules[1].TimeLimit = secondRuleTimeLimit;
+
+                        activeRules[2].InitialTimeLimit = thirdRuleTimeLimit;
+                        activeRules[2].TimeLimit = thirdRuleTimeLimit;
+
+                        activeRulesList.Items.Refresh();
+                    }
                 }
+            }
+            // Resume any timers that were running before the settings window was opened
+            // scoped to the event handler/method so it happens whether the
+            // user clicked Apply Changes, Load File, or just closed the window with the X button
+            if (wasProgramActiveBeforeSubmenu == true)
+            {
+                isChallengeActive = true;
+                UpdateControlState();
             }
         }
     }

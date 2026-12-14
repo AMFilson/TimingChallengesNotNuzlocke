@@ -217,5 +217,13 @@ namespace TimingChallengesNotNuzlocke
             }
         }
 
+        // logic to close the SettingsWindow without applying any changes. MainWindow will ignore any changes made in this window.
+        private void bttnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            // I have the cancel button set to IsCancel = true in XAML, so this will close the window without applying changes
+            // But this logic exists in the event that I change IsCancel = false and want to handle the click event manually
+            DialogResult = false;
+
+        }
     }
 }
