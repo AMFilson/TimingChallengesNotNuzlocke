@@ -65,6 +65,8 @@ namespace TimingChallengesNotNuzlocke
             // Set how often the timer ticks (1 sec) and hook up the Tick method once at startup.
             // Putting += here instead of StartRuleCountdownTimer makes sure loading a save never makes it tick twice as fast.
             ruleCountdownTimer.Interval = TimeSpan.FromSeconds(decrementRate);
+            // cleared the nullability warning since the event handler is
+            // now defined as nullable via 'object? sender'
             ruleCountdownTimer.Tick += RuleCountdownTimerTick;
 
             // Gotta load the actions and consequences from the JSON files before making any rules
@@ -258,13 +260,17 @@ namespace TimingChallengesNotNuzlocke
 
         // an event handler for the Tick event of the timer,
         // this will be called every second and will check if any rule's timer has run out.
-        private void RuleCountdownTimerTick(object sender, EventArgs e)
+        private void RuleCountdownTimerTick(object? sender, EventArgs e)
         {
             // Check if the challenge is active, if so it decrementsbased off the decrementRate variable else it remains paused
             if (!isChallengeActive)
             {
                 return;
             }
+
+            // Add 1 second to the overall challenge timer every tick so
+            // SettingsWindow and the StatusBar have live updates of the overall time spent on the challenge
+            totalElapsedSeconds++;
 
             // Basic exception handling for any errors I happened to miss when trying to decrement the timers for the rules
             try
@@ -289,6 +295,9 @@ namespace TimingChallengesNotNuzlocke
                 }
                 // Refresh the ListBox to update the displayed time limits on the UI
                 activeRulesList.Items.Refresh();
+
+                // Update the bottom StatusBar so the overall time and completed count on frontend UI
+                UpdateStatusBar();
             }
 
             catch (Exception ex)
